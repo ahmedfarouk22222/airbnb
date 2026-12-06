@@ -44,6 +44,11 @@ lerna-debug.log*
 .env.test.local
 .env.production.local
 .env.local
+dev.env
+staging.env
+prod.env
+/env-modes
+/src/common/configuration/env-modes/
 
 # temp directory
 .temp
