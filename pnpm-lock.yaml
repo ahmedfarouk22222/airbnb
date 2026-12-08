@@ -26,6 +26,9 @@ importers:
       joi:
         specifier: ^18.3.2
         version: 18.3.2
+      mongoose-i18n-localize:
+        specifier: ^0.3.0
+        version: 0.3.0
       reflect-metadata:
         specifier: ^0.2.2
         version: 0.2.2
@@ -1486,6 +1489,9 @@ packages:
 
   minimist@1.2.8:
     resolution: {integrity: sha512-2yyAR8qBkN3YuheJanUpWC5U3bb5osDywNB8RzDVlDwDHbocAJveqqj1u8+SVD7jkWT4yvsHCpWqqWqAxb0zCA==}
+
+  mongoose-i18n-localize@0.3.0:
+    resolution: {integrity: sha512-1imPY6AQ2lT9FIy+V7cm3RByFdRveuWyvFMBDsAWK3/UICUfYdA1X/zwESvAlpfem+N2dM0XyCcQS0Logz+CDQ==}
 
   ms@2.1.3:
     resolution: {integrity: sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==}
@@ -3174,6 +3180,8 @@ snapshots:
       brace-expansion: 5.1.2
 
   minimist@1.2.8: {}
+
+  mongoose-i18n-localize@0.3.0: {}
 
   ms@2.1.3: {}
 
