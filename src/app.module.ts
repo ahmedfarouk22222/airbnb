@@ -1,19 +1,10 @@
 import { Module } from '@nestjs/common';
-import { AppController } from './app.controller.js';
-import { AppService } from './app.service.js';
-import { ConfigModule } from '@nestjs/config';
-import { envSchemaValidation } from './common/configuration/env-schema-validation.js';
-import configMapping from './common/configuration/config-mapping.js';
+
+import { CustomExceptionFilter } from './common/error-handling/filters/custom-exception.filter.js';
+import { CoreModule } from './core.module.js';
 
 @Module({
-  imports: [
-    ConfigModule.forRoot({
-      isGlobal: true,
-      validationSchema: envSchemaValidation,
-      load: [configMapping],
-    }),
-  ],
-  controllers: [AppController],
-  providers: [AppService],
+  imports: [CoreModule],
+  providers: [{ provide: 'App_Filter', useClass: CustomExceptionFilter }],
 })
 export class AppModule {}
