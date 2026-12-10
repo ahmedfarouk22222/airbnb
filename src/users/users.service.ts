@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { User } from './schemas/user.schema.js';
 import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { Model, QueryFilter } from 'mongoose';
 import { CreateUserDto } from './dtos/create-user-dto.js';
 import { BadRequestException } from '../common/error-handling/custom-exceptions/bad-request-exception.js';
 import * as becrypt from 'bcryptjs';
@@ -28,5 +28,8 @@ export class UsersService {
       ...body,
       password: hashedPassword,
     });
+  }
+  async findOne(queryfilter: QueryFilter<User>) {
+    return await this.userModal.findOne(queryfilter);
   }
 }
