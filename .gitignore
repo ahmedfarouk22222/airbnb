@@ -53,6 +53,8 @@ prod.env
 # temp directory
 .temp
 .tmp
+#data   
+data/
 
 # Runtime data
 pids
