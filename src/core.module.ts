@@ -10,6 +10,7 @@ import {
 } from 'nestjs-i18n';
 import path from 'path';
 import { EnvironmentInterface } from './common/configuration/env.interface.js';
+import { MongooseModule } from '@nestjs/mongoose';
 
 @Module({
   imports: [
@@ -18,13 +19,19 @@ import { EnvironmentInterface } from './common/configuration/env.interface.js';
       validationSchema: envSchemaValidation,
       load: [configMapping],
     }),
+    MongooseModule.forRootAsync({
+      imports: [ConfigModule],
+      inject: [ConfigService],
+      useFactory: (configService: ConfigService<EnvironmentInterface>) => ({
+        uri: configService.getOrThrow('DATABASE_URL'),
+      }),
+    }),
     I18nModule.forRootAsync({
       useFactory: (configService: ConfigService<EnvironmentInterface>) => ({
         fallbackLanguage: configService.get('FullBack_lang') || 'en',
         loaderOptions: {
           path: path.join(import.meta.dirname, 'i18n'),
           watch: true,
-          uri: configService.getOrThrow('DATABASE_URL'),
         },
       }),
 
