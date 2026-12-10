@@ -3,4 +3,5 @@ export const envSchemaValidation = Joi.object({
   NODE_ENV: Joi.string().required(),
   PORT: Joi.number().integer().default(3000),
   FullBack_lang: Joi.string().required().default('en'),
+  DATABASE_URL: Joi.string().required(),
 });

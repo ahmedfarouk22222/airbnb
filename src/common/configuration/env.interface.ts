@@ -1,5 +1,5 @@
 export interface EnvironmentInterface {
-  NODE_ENV: string;
   PORT: number;
-  fullBacklanguage: string;
+  FullBack_lang: string;
+  DATABASE_URL: string;
 }

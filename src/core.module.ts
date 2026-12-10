@@ -20,10 +20,11 @@ import { EnvironmentInterface } from './common/configuration/env.interface.js';
     }),
     I18nModule.forRootAsync({
       useFactory: (configService: ConfigService<EnvironmentInterface>) => ({
-        fallbackLanguage: configService.get('fullBacklanguage') || 'en',
+        fallbackLanguage: configService.get('FullBack_lang') || 'en',
         loaderOptions: {
           path: path.join(import.meta.dirname, 'i18n'),
           watch: true,
+          uri: configService.getOrThrow('DATABASE_URL'),
         },
       }),
 
