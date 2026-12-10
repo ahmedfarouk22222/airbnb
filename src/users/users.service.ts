@@ -24,7 +24,7 @@ export class UsersService {
       );
     }
     const hashedPassword = await becrypt.hash(body.password, 10);
-    await this.userModal.create({
+    return await this.userModal.create({
       ...body,
       password: hashedPassword,
     });

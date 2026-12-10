@@ -7,6 +7,6 @@ export class AuthController {
   constructor(private readonly authService: AuthService) {}
   @Post('register')
   async register(@Body() body: RegisterDto) {
-    await this.authService.register(body);
+    return await this.authService.register(body);
   }
 }
