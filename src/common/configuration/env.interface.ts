@@ -4,4 +4,5 @@ export interface EnvironmentInterface {
   DATABASE_URL: string;
   Jwt_secret: string;
   Access_token_expiration: string;
+  Refresh_token_expiration: string;
 }

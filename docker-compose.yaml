@@ -1,4 +1,3 @@
-version: '3.8'
 services:
   mongodb:
     image: mongo:8.0
@@ -6,4 +5,4 @@ services:
     ports:
       - '27018:27017'
     volumes:
-      - ./data:/data/db
+      - ./mongo-data-test:/data/db

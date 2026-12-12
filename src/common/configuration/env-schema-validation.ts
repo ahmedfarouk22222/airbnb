@@ -6,4 +6,5 @@ export const envSchemaValidation = Joi.object({
   DATABASE_URL: Joi.string().required(),
   Jwt_secret: Joi.string().required(),
   Access_token_expiration: Joi.string().required(),
+  Refresh_token_expiration: Joi.string().required(),
 });
