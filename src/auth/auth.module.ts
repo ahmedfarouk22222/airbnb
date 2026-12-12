@@ -9,6 +9,10 @@ import {
   RefreshToken,
   refreshTokenSchema,
 } from './schemas/refresh-token-schema.js';
+import { RegisterUseCase } from './use-cases/register.usecase.js';
+import { GenerateTokenUseCase } from './use-cases/generate-tokens-use-case.js';
+import { LoginUseCase } from './use-cases/login-use-case.js';
+import { RefreshTokenUseCase } from './use-cases/refreshtoken.usecase.js';
 
 @Module({
   imports: [
@@ -26,7 +30,13 @@ import {
       inject: [ConfigService],
     }),
   ],
-  providers: [AuthService],
+  providers: [
+    AuthService,
+    RegisterUseCase,
+    GenerateTokenUseCase,
+    LoginUseCase,
+    RefreshTokenUseCase,
+  ],
   controllers: [AuthController],
 })
 export class AuthModule {}
