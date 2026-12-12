@@ -6,7 +6,6 @@ import { RegisterUseCase } from './use-cases/register.usecase.js';
 import { LoginUseCase } from './use-cases/login-use-case.js';
 import { GenerateTokenUseCase } from './use-cases/generate-tokens-use-case.js';
 import { RefreshTokenUseCase } from './use-cases/refreshtoken.usecase.js';
-
 @Injectable()
 export class AuthService {
   constructor(
