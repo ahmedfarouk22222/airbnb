@@ -53,6 +53,9 @@ prod.env
 # temp directory
 .temp
 .tmp
+#data   
+data/
+mongo-data-test/
 
 # Runtime data
 pids
