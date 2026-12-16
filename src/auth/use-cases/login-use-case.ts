@@ -28,7 +28,7 @@ export class LoginUseCase {
       );
     }
     const accessToken = await this.generateTokenUseCase.execute(
-      user.id.toString(),
+      user._id.toString(),
     );
     return accessToken;
   }

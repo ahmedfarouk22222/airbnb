@@ -5,19 +5,18 @@ import { UsersModule } from '../users/users.module.js';
 import { JwtModule } from '@nestjs/jwt';
 import { ConfigService } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
-import {
-  RefreshToken,
-  refreshTokenSchema,
-} from './schemas/refresh-token-schema.js';
+import { refreshTokenSchema } from './schemas/refresh-token-schema.js';
 import { RegisterUseCase } from './use-cases/register.usecase.js';
 import { GenerateTokenUseCase } from './use-cases/generate-tokens-use-case.js';
 import { LoginUseCase } from './use-cases/login-use-case.js';
 import { RefreshTokenUseCase } from './use-cases/refreshtoken.usecase.js';
+import { ModelNames } from '../common/data-access/model-names.enum.js';
+import { RefreshTokenRepository } from './repository/refresh-token-repository.js';
 
 @Module({
   imports: [
     MongooseModule.forFeature([
-      { name: RefreshToken.name, schema: refreshTokenSchema },
+      { name: ModelNames.REFRESHTOKENS, schema: refreshTokenSchema },
     ]),
     UsersModule,
     JwtModule.registerAsync({
@@ -36,6 +35,7 @@ import { RefreshTokenUseCase } from './use-cases/refreshtoken.usecase.js';
     GenerateTokenUseCase,
     LoginUseCase,
     RefreshTokenUseCase,
+    RefreshTokenRepository,
   ],
   controllers: [AuthController],
 })

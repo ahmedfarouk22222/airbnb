@@ -6,6 +6,7 @@ import { CreateCountryDto } from './dtos/create-country-dto.js';
 import { SoftDeleteUseCase } from './use-cases/soft-delete-country-use-case.js';
 import { UpdateCountryUseCase } from './use-cases/update-country-usecase.js';
 import { UpdateCountryDto } from './dtos/update-country-dto.js';
+import { FindAllDto } from './dtos/find-all.dto.js';
 
 @Injectable()
 export class CountriesService {
@@ -22,8 +23,8 @@ export class CountriesService {
   async findById(id: string) {
     return this.findCountryByIdUseCase.execute(id);
   }
-  async findAll() {
-    return this.findAllCountriesUseCase.execute();
+  async findAll(query: FindAllDto) {
+    return this.findAllCountriesUseCase.execute(query);
   }
   async update(id: string, body: UpdateCountryDto) {
     return this.updateCountryUseCase.execute(id, body);

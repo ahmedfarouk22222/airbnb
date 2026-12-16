@@ -5,18 +5,15 @@ import {
 } from '@nestjs/common';
 import { RefreshTokenDto } from '../dtos/refresh-token-dto.js';
 import { JwtService } from '@nestjs/jwt';
-import { RefreshToken } from '../schemas/refresh-token-schema.js';
-import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
 import * as becrypt from 'bcryptjs';
 import { GenerateTokenUseCase } from './generate-tokens-use-case.js';
 import { I18nService } from 'nestjs-i18n';
+import { RefreshTokenRepository } from '../repository/refresh-token-repository.js';
 
 @Injectable()
 export class RefreshTokenUseCase {
   constructor(
-    @InjectModel(RefreshToken.name)
-    private refreshTokenModel: Model<RefreshToken>,
+    private readonly refreshTokenRepository: RefreshTokenRepository,
     private readonly jwtService: JwtService,
     private readonly generateTokenUseCase: GenerateTokenUseCase,
     private readonly I18n: I18nService,
@@ -30,7 +27,7 @@ export class RefreshTokenUseCase {
     if (decodeToken.type != 'refresh') {
       throw new BadRequestException('Invalid Token ');
     }
-    const refreshTokenDoc = await this.refreshTokenModel.findOne({
+    const refreshTokenDoc = await this.refreshTokenRepository.findOne({
       userId: decodeToken.userId,
     });
     if (!refreshTokenDoc) {
