@@ -4,9 +4,10 @@ import { CustomExceptionFilter } from './common/error-handling/filters/custom-ex
 import { CoreModule } from './core.module.js';
 import { UsersModule } from './users/users.module.js';
 import { AuthModule } from './auth/auth.module.js';
+import { CountriesModule } from './countries/countries.module.js';
 
 @Module({
-  imports: [CoreModule, UsersModule, AuthModule],
+  imports: [CoreModule, UsersModule, AuthModule, CountriesModule],
   providers: [{ provide: APP_FILTER, useClass: CustomExceptionFilter }],
 })
 export class AppModule {}
