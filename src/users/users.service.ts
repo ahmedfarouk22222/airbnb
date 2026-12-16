@@ -1,35 +1,19 @@
 import { Injectable } from '@nestjs/common';
+import { QueryFilter } from 'mongoose';
 import { User } from './schemas/user.schema.js';
-import { InjectModel } from '@nestjs/mongoose';
-import { Model, QueryFilter } from 'mongoose';
 import { CreateUserDto } from './dtos/create-user-dto.js';
-import { BadRequestException } from '../common/error-handling/custom-exceptions/bad-request-exception.js';
-import * as becrypt from 'bcryptjs';
+import { CreateUserUseCase } from './use-cases/create-user-usecase.js';
+import { FindOneUserUseCase } from './use-cases/find-one-user-usecase.js';
 @Injectable()
 export class UsersService {
-  constructor(@InjectModel(User.name) private userModal: Model<User>) {}
+  constructor(
+    private readonly createUserUseCase: CreateUserUseCase,
+    private readonly findOneUserUseCase: FindOneUserUseCase,
+  ) {}
   async create(body: CreateUserDto) {
-    const existingUserByEmail = await this.userModal.findOne({
-      email: body.email,
-    });
-    if (existingUserByEmail) {
-      throw new BadRequestException('User with this email already exists');
-    }
-    const existingUserByPhoneNumber = await this.userModal.findOne({
-      phoneNumber: body.phoneNumber,
-    });
-    if (existingUserByPhoneNumber) {
-      throw new BadRequestException(
-        'User with this phone number already exists',
-      );
-    }
-    const hashedPassword = await becrypt.hash(body.password, 10);
-    return await this.userModal.create({
-      ...body,
-      password: hashedPassword,
-    });
+    return this.createUserUseCase.execute(body);
   }
-  async findOne(queryfilter: QueryFilter<User>) {
-    return await this.userModal.findOne(queryfilter);
+  async findOne(queryFilter: QueryFilter<User>) {
+    return this.findOneUserUseCase.execute(queryFilter);
   }
 }

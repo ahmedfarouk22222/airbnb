@@ -8,12 +8,14 @@ import {
   Param,
   Patch,
   Post,
+  Query,
 } from '@nestjs/common';
 import { CreateCountryDto } from './dtos/create-country-dto.js';
 import { CountriesService } from './countries.service.js';
 import { FindCountryByIdDto } from './dtos/find-country-by-id-dto.js';
 import { ResponseCountryDto } from './dtos/response-country-dto.js';
 import { UpdateCountryDto } from './dtos/update-country-dto.js';
+import { FindAllDto } from './dtos/find-all.dto.js';
 
 @Controller('countries')
 export class CountriesController {
@@ -23,8 +25,8 @@ export class CountriesController {
     return this.countriesService.create(body);
   }
   @Get()
-  async findAllCountries() {
-    return this.countriesService.findAll();
+  async findAllCountries(@Query() qyery: FindAllDto) {
+    return this.countriesService.findAll(qyery);
   }
   @Get('/:id')
   async findCountryById(

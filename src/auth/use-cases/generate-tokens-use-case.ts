@@ -2,16 +2,13 @@ import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 import { EnvironmentInterface } from '../../common/configuration/env.interface.js';
-import { RefreshToken } from '../schemas/refresh-token-schema.js';
-import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
 import * as becrypt from 'bcryptjs';
+import { RefreshTokenRepository } from '../repository/refresh-token-repository.js';
 
 @Injectable()
 export class GenerateTokenUseCase {
   constructor(
-    @InjectModel(RefreshToken.name)
-    private refreshTokenModel: Model<RefreshToken>,
+    private readonly refreshTokenRepository: RefreshTokenRepository,
     private readonly jwtService: JwtService,
     private readonly configService: ConfigService<EnvironmentInterface>,
   ) {}
@@ -22,10 +19,10 @@ export class GenerateTokenUseCase {
       { expiresIn: this.configService.getOrThrow('Refresh_token_expiration') },
     );
     const hashedRefreshToken = await becrypt.hash(refreshToken, 10);
-    await this.refreshTokenModel.findOneAndUpdate(
+    await this.refreshTokenRepository.findOneAndUpdate(
       { userId },
       { refreshToken: hashedRefreshToken },
-      { returnDocument: 'after', upsert: true },
+      { upsert: true },
     );
     return { accessToken, refreshToken };
   }
