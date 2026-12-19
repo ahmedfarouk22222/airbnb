@@ -5,4 +5,5 @@ export enum ModelNames {
   UNIT_CATEGORIES = 'unit-categories',
   USERS = 'users',
   REFRESHTOKENS = 'refresh-tokens',
+  APPSETINGS = 'app-setings',
 }
