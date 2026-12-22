@@ -9,9 +9,10 @@ import { CitiesModule } from './cities/cities.module.js';
 import { CurrenciesModule } from './currencies/currencies.module.js';
 import { UnitCategoriesModule } from './unit-categories/unit-categories.module.js';
 import { AppSetingsModule } from './app-setings/app-setings.module.js';
+import { SystemAdminsModule } from './system-admins/system-admins.module.js';
 
 @Module({
-  imports: [CoreModule, UsersModule, AuthModule, CountriesModule, CitiesModule, CurrenciesModule, UnitCategoriesModule, AppSetingsModule],
+  imports: [CoreModule, UsersModule, AuthModule, CountriesModule, CitiesModule, CurrenciesModule, UnitCategoriesModule, AppSetingsModule, SystemAdminsModule],
   providers: [{ provide: APP_FILTER, useClass: CustomExceptionFilter }],
 })
 export class AppModule {}

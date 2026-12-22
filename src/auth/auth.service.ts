@@ -6,6 +6,7 @@ import { RegisterUseCase } from './use-cases/register.usecase.js';
 import { LoginUseCase } from './use-cases/login-use-case.js';
 import { GenerateTokenUseCase } from './use-cases/generate-tokens-use-case.js';
 import { RefreshTokenUseCase } from './use-cases/refreshtoken.usecase.js';
+import { JwtPayload } from './interfaces/jwt-payload.interface.js';
 @Injectable()
 export class AuthService {
   constructor(
@@ -22,8 +23,8 @@ export class AuthService {
     return this.loginUseCase.execute(body);
   }
 
-  private async generateToken(userId: string) {
-    return this.generateTokenUseCase.execute(userId);
+  private async generateToken(jwtPayload: JwtPayload) {
+    return this.generateTokenUseCase.execute(jwtPayload);
   }
   async refreshToken(body: RefreshTokenDto) {
     return this.refreshTokenUseCase.execute(body);

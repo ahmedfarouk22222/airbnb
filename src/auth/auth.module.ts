@@ -12,6 +12,9 @@ import { LoginUseCase } from './use-cases/login-use-case.js';
 import { RefreshTokenUseCase } from './use-cases/refreshtoken.usecase.js';
 import { ModelNames } from '../common/data-access/model-names.enum.js';
 import { RefreshTokenRepository } from './repository/refresh-token-repository.js';
+import { LoginAsUserUseCase } from './use-cases/login-as-user.usecase.js';
+import { SystemAdminsModule } from '../system-admins/system-admins.module.js';
+import { LoginAsSystemAdminUseCase } from './use-cases/login-as-system-admin.usecase.js';
 
 @Module({
   imports: [
@@ -19,6 +22,7 @@ import { RefreshTokenRepository } from './repository/refresh-token-repository.js
       { name: ModelNames.REFRESHTOKENS, schema: refreshTokenSchema },
     ]),
     UsersModule,
+    SystemAdminsModule,
     JwtModule.registerAsync({
       useFactory: (configService: ConfigService) => ({
         secret: configService.getOrThrow('Jwt_secret'),
@@ -36,6 +40,8 @@ import { RefreshTokenRepository } from './repository/refresh-token-repository.js
     LoginUseCase,
     RefreshTokenUseCase,
     RefreshTokenRepository,
+    LoginAsUserUseCase,
+    LoginAsSystemAdminUseCase,
   ],
   controllers: [AuthController],
 })
