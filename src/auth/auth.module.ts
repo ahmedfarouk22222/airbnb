@@ -44,5 +44,6 @@ import { LoginAsSystemAdminUseCase } from './use-cases/login-as-system-admin.use
     LoginAsSystemAdminUseCase,
   ],
   controllers: [AuthController],
+  exports: [JwtModule],
 })
 export class AuthModule {}

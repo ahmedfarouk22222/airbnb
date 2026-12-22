@@ -11,6 +11,7 @@ import {
 import path from 'path';
 import { EnvironmentInterface } from './common/configuration/env.interface.js';
 import { MongooseModule } from '@nestjs/mongoose';
+import { APP_FILTER } from '@nestjs/core';
 
 @Module({
   imports: [
