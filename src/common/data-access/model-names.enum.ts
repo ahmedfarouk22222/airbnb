@@ -6,4 +6,5 @@ export enum ModelNames {
   USERS = 'users',
   REFRESHTOKENS = 'refresh-tokens',
   APPSETINGS = 'app-setings',
+  SYSTEMADMINS = 'system-admins',
 }

@@ -9,6 +9,7 @@ import * as becrypt from 'bcryptjs';
 import { GenerateTokenUseCase } from './generate-tokens-use-case.js';
 import { I18nService } from 'nestjs-i18n';
 import { RefreshTokenRepository } from '../repository/refresh-token-repository.js';
+import { Roles } from '../../common/constant/roles.constant.js';
 
 @Injectable()
 export class RefreshTokenUseCase {
@@ -19,7 +20,10 @@ export class RefreshTokenUseCase {
     private readonly I18n: I18nService,
   ) {}
   async execute(body: RefreshTokenDto) {
-    type refreshTokenPayload = { userId: string; type: string };
+    type refreshTokenPayload = {
+      payload: { userId: string; role: Roles };
+      type: string;
+    };
 
     const decodeToken = await this.jwtService.verifyAsync<refreshTokenPayload>(
       body.refreshToken,
@@ -28,7 +32,7 @@ export class RefreshTokenUseCase {
       throw new BadRequestException('Invalid Token ');
     }
     const refreshTokenDoc = await this.refreshTokenRepository.findOne({
-      userId: decodeToken.userId,
+      userId: decodeToken.payload.userId,
     });
     if (!refreshTokenDoc) {
       throw new ForbiddenException('Invalid Token ');
@@ -42,6 +46,9 @@ export class RefreshTokenUseCase {
         this.I18n.translate('auth.InvalidCredentials'),
       );
     }
-    return await this.generateTokenUseCase.execute(refreshTokenDoc.userId);
+    return await this.generateTokenUseCase.execute({
+      id: refreshTokenDoc.userId,
+      role: decodeToken.payload.role,
+    });
   }
 }
