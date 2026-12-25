@@ -11,6 +11,7 @@ import { UnitCategoriesModule } from './unit-categories/unit-categories.module.j
 import { AppSetingsModule } from './app-setings/app-setings.module.js';
 import { SystemAdminsModule } from './system-admins/system-admins.module.js';
 import { JwtAuthGuard } from './auth/guards/jwt-auth.guard.js';
+import { RolesGuard } from './auth/guards/roles.guard.js';
 
 @Module({
   imports: [
@@ -26,7 +27,9 @@ import { JwtAuthGuard } from './auth/guards/jwt-auth.guard.js';
   ],
   providers: [
     { provide: APP_FILTER, useClass: CustomExceptionFilter },
+    // Order matters: authenticate first, then check roles
     { provide: APP_GUARD, useClass: JwtAuthGuard },
+    { provide: APP_GUARD, useClass: RolesGuard },
   ],
 })
 export class AppModule {}
