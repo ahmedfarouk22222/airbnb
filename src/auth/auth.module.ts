@@ -15,6 +15,7 @@ import { RefreshTokenRepository } from './repository/refresh-token-repository.js
 import { LoginAsUserUseCase } from './use-cases/login-as-user.usecase.js';
 import { SystemAdminsModule } from '../system-admins/system-admins.module.js';
 import { LoginAsSystemAdminUseCase } from './use-cases/login-as-system-admin.usecase.js';
+import { GetMeUseCase } from './use-cases/get-me.usecase.js';
 
 @Module({
   imports: [
@@ -42,6 +43,7 @@ import { LoginAsSystemAdminUseCase } from './use-cases/login-as-system-admin.use
     RefreshTokenRepository,
     LoginAsUserUseCase,
     LoginAsSystemAdminUseCase,
+    GetMeUseCase,
   ],
   controllers: [AuthController],
   exports: [JwtModule],
