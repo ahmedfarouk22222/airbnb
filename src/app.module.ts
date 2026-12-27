@@ -1,5 +1,5 @@
 import { Module } from '@nestjs/common';
-import { APP_FILTER, APP_GUARD } from '@nestjs/core';
+import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
 import { CustomExceptionFilter } from './common/error-handling/filters/custom-exception.filter.js';
 import { CoreModule } from './core.module.js';
 import { UsersModule } from './users/users.module.js';
@@ -12,6 +12,7 @@ import { AppSetingsModule } from './app-setings/app-setings.module.js';
 import { SystemAdminsModule } from './system-admins/system-admins.module.js';
 import { JwtAuthGuard } from './auth/guards/jwt-auth.guard.js';
 import { RolesGuard } from './auth/guards/roles.guard.js';
+import { TransformResponseInterceptor } from './common/interceptors/transform-response/transform-response.interceptor.js';
 
 @Module({
   imports: [
@@ -30,6 +31,7 @@ import { RolesGuard } from './auth/guards/roles.guard.js';
     // Order matters: authenticate first, then check roles
     { provide: APP_GUARD, useClass: JwtAuthGuard },
     { provide: APP_GUARD, useClass: RolesGuard },
+    { provide: APP_INTERCEPTOR, useClass: TransformResponseInterceptor },
   ],
 })
 export class AppModule {}
