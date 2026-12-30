@@ -13,6 +13,7 @@ import { SystemAdminsModule } from './system-admins/system-admins.module.js';
 import { JwtAuthGuard } from './auth/guards/jwt-auth.guard.js';
 import { RolesGuard } from './auth/guards/roles.guard.js';
 import { TransformResponseInterceptor } from './common/interceptors/transform-response/transform-response.interceptor.js';
+import { UnitsModule } from './units/units.module.js';
 
 @Module({
   imports: [
@@ -25,6 +26,7 @@ import { TransformResponseInterceptor } from './common/interceptors/transform-re
     UnitCategoriesModule,
     AppSetingsModule,
     SystemAdminsModule,
+    UnitsModule,
   ],
   providers: [
     { provide: APP_FILTER, useClass: CustomExceptionFilter },
