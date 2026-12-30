@@ -27,5 +27,6 @@ import { SoftDeleteCityUseCase } from './use-cases/soft-delete-city-usecase.js';
     SoftDeleteCityUseCase,
   ],
   controllers: [CitiesController],
+  exports: [CitiesService],
 })
 export class CitiesModule {}
