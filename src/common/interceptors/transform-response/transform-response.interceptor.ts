@@ -22,8 +22,8 @@ export class TransformResponseInterceptor implements NestInterceptor {
               limit: response.limit,
               pageCount: response.pageCount,
             },
-            return: { data: response },
           };
+        return { data: response };
       }),
     );
   }

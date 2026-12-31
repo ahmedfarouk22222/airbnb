@@ -10,6 +10,7 @@ import { UnitsController } from './units.controller.js';
 import { UnitRepository } from './repository/unit-repository.js';
 import { UnitValidationUseCase } from './use-cases/unit-validation-usecase.js';
 import { CreateUnitUseCase } from './use-cases/create-unit-usecase.js';
+import { UpdateUnitUseCase } from './use-cases/update-unit-usecase.js';
 
 @Module({
   imports: [
@@ -23,6 +24,7 @@ import { CreateUnitUseCase } from './use-cases/create-unit-usecase.js';
     UnitRepository,
     UnitValidationUseCase,
     CreateUnitUseCase,
+    UpdateUnitUseCase,
   ],
   controllers: [UnitsController],
 })
