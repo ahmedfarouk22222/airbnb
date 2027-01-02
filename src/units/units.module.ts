@@ -16,6 +16,7 @@ import { UpdateUnitUseCase } from './use-cases/update-unit-usecase.js';
 import { FindAllUnitsUseCase } from './use-cases/find-all-units-usecase.js';
 import { FindUnitByIdUseCase } from './use-cases/find-unit-by-id-usecase.js';
 import { SoftDeleteUnitUseCase } from './use-cases/soft-delete-unit-usecase.js';
+import { FilesUploadsModule } from '../files-uploads/files-uploads.module.js';
 
 @Module({
   imports: [
@@ -24,6 +25,7 @@ import { SoftDeleteUnitUseCase } from './use-cases/soft-delete-unit-usecase.js';
     CitiesModule,
     UnitCategoriesModule,
     UsersModule,
+    FilesUploadsModule,
   ],
   providers: [
     UnitsService,

@@ -34,6 +34,7 @@ import { UpdateUnitSwagger } from './swagger/update-unit-swagger.js';
 import { UnitsService } from './units.service.js';
 import { Public } from '../auth/decorators/public.decorator.js';
 import { FilesUploadsService } from '../files-uploads/files-uploads.service.js';
+import { MulterFile } from '../files-uploads/types/multer-file.type.js';
 
 const MAX_PHOTO_SIZE = '5MB';
 
@@ -56,11 +57,13 @@ export class UnitsController {
   async createUnit(
     @Body() body: CreateUnitDto,
     @UploadedFiles(createParseFilePipe(MAX_PHOTO_SIZE, ['png', 'jpg'], false))
-    photos: Express.Multer.File[] | undefined,
+    photos: MulterFile[],
     @CurrentUser() currentUser: JwtPayload,
-  ): Promise<ResponseUnitDto> {
-    // const photos=this.filesUploadsService.uploadMultipleFiles(photos);
-    return this.unitsService.create(body, currentUser, photos);
+  ) {
+    const uploadPhotos =
+      await this.filesUploadsService.uploadMultipleFiles(photos);
+    body.photos = uploadPhotos;
+    return this.unitsService.create(body, currentUser);
   }
   @Public()
   @Get()

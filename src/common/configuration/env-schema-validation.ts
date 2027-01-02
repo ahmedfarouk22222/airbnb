@@ -10,4 +10,9 @@ export const envSchemaValidation = Joi.object({
   SYSTEM_ADMIN_NAME: Joi.string().required(),
   SYSTEM_ADMIN_EMAIL: Joi.string().required(),
   SYSTEM_ADMIN_PASSWORD: Joi.string().required(),
+  AWS_ACCESS_KEY_ID: Joi.string().required(),
+  AWS_SECRET_ACCESS_KEY: Joi.string().required(),
+  AWS_REGION: Joi.string().required(),
+  S3_BUCKET_NAME: Joi.string().required(),
+  MINIO_S3_ENDPOINT: Joi.string().optional().default(''),
 });
