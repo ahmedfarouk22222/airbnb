@@ -57,6 +57,9 @@ prod.env
 data/
 mongo-data-test/
 
+# Uploaded files
+/uploads
+
 # Runtime data
 pids
 *.pid

@@ -1,5 +1,10 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import {
+  plainToInstance,
+  Transform,
+  TransformFnParams,
+  Type,
+} from 'class-transformer';
 import {
   IsArray,
   IsBoolean,
@@ -13,6 +18,11 @@ import {
   Min,
   ValidateNested,
 } from 'class-validator';
+import {
+  parseJson,
+  toBoolean,
+  toNumber,
+} from '../../common/utils/form-data.util.js';
 
 export class UnitAvailabilityDto {
   @ApiProperty({ example: '2027-01-01' })
@@ -24,6 +34,15 @@ export class UnitAvailabilityDto {
   @IsDate()
   to: Date;
 }
+
+// accepts an array, or JSON text when sent as form data
+const toAvailability = ({ obj, key }: TransformFnParams): unknown => {
+  const value = parseJson(obj[key]);
+  if (value == null) return value;
+  return [value]
+    .flat()
+    .map((item) => plainToInstance(UnitAvailabilityDto, parseJson(item)));
+};
 
 export class CreateUnitDto {
   @ApiProperty({ example: 'Sea view apartment' })
@@ -48,6 +67,7 @@ export class CreateUnitDto {
   @IsNotEmpty({ each: true })
   photos?: string[];
   @ApiProperty({ example: 100, minimum: 0 })
+  @Transform(toNumber)
   @IsNumber()
   @Min(0)
   costPerDay: number;
@@ -55,7 +75,7 @@ export class CreateUnitDto {
   @IsOptional()
   @IsArray()
   @ValidateNested({ each: true })
-  @Type(() => UnitAvailabilityDto)
+  @Transform(toAvailability)
   availability?: UnitAvailabilityDto[];
   @ApiProperty({ example: '665f1c2e8b3e4a0012345678' })
   @IsMongoId()
@@ -67,31 +87,38 @@ export class CreateUnitDto {
   @IsMongoId()
   unitCategoryId: string;
   @ApiProperty({ example: 2, minimum: 1 })
+  @Transform(toNumber)
   @IsInt()
   @Min(1)
   roomsCount: number;
   @ApiProperty({ example: 2, minimum: 1 })
+  @Transform(toNumber)
   @IsInt()
   @Min(1)
   adultCount: number;
   @ApiPropertyOptional({ example: 1, minimum: 0, default: 0 })
+  @Transform(toNumber)
   @IsOptional()
   @IsInt()
   @Min(0)
   kidsCount?: number;
   @ApiPropertyOptional({ default: false })
+  @Transform(toBoolean)
   @IsOptional()
   @IsBoolean()
   hasInternetService?: boolean;
   @ApiPropertyOptional({ default: false })
+  @Transform(toBoolean)
   @IsOptional()
   @IsBoolean()
   hasKitchen?: boolean;
   @ApiPropertyOptional({ default: false })
+  @Transform(toBoolean)
   @IsOptional()
   @IsBoolean()
   hasPrivateGarage?: boolean;
   @ApiPropertyOptional({ default: true })
+  @Transform(toBoolean)
   @IsOptional()
   @IsBoolean()
   isActive?: boolean;
