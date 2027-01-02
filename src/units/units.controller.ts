@@ -33,13 +33,17 @@ import { FindUnitByIdSwagger } from './swagger/find-unit-by-id-swagger.js';
 import { UpdateUnitSwagger } from './swagger/update-unit-swagger.js';
 import { UnitsService } from './units.service.js';
 import { Public } from '../auth/decorators/public.decorator.js';
+import { FilesUploadsService } from '../files-uploads/files-uploads.service.js';
 
 const MAX_PHOTO_SIZE = '5MB';
 
 @ApiTags('Units')
 @Controller('units')
 export class UnitsController {
-  constructor(private readonly unitsService: UnitsService) {}
+  constructor(
+    private readonly unitsService: UnitsService,
+    private readonly filesUploadsService: FilesUploadsService,
+  ) {}
   @Post('create')
   @AllowedRoles(Roles.USER)
   @UseInterceptors(
@@ -55,6 +59,7 @@ export class UnitsController {
     photos: Express.Multer.File[] | undefined,
     @CurrentUser() currentUser: JwtPayload,
   ): Promise<ResponseUnitDto> {
+    // const photos=this.filesUploadsService.uploadMultipleFiles(photos);
     return this.unitsService.create(body, currentUser, photos);
   }
   @Public()

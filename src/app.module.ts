@@ -14,6 +14,7 @@ import { JwtAuthGuard } from './auth/guards/jwt-auth.guard.js';
 import { RolesGuard } from './auth/guards/roles.guard.js';
 import { TransformResponseInterceptor } from './common/interceptors/transform-response/transform-response.interceptor.js';
 import { UnitsModule } from './units/units.module.js';
+import { FilesUploadsModule } from './files-uploads/files-uploads.module.js';
 
 @Module({
   imports: [
@@ -27,6 +28,7 @@ import { UnitsModule } from './units/units.module.js';
     AppSetingsModule,
     SystemAdminsModule,
     UnitsModule,
+    FilesUploadsModule,
   ],
   providers: [
     { provide: APP_FILTER, useClass: CustomExceptionFilter },
